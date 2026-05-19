@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dough Lab | Artisanal Cookies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --text: #111111;
+      --muted: #666666;
+      --line: #e8e8e8;
+      --bg: #ffffff;
+      --soft: #f7f7f7;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .left-group, .right-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 180px;
+    }
+    .right-group { justify-content: flex-end; }
+
+    .logo {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .logo img { height: 26px; width: auto; }
+
+    .nav-link, .icon-btn, .menu-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: 1.6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-icon {
+      width: 22px;
+      height: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .menu-icon span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .menu-icon span:nth-child(1) { top: 0; }
+    .menu-icon span:nth-child(2) { top: 7px; }
+    .menu-icon span:nth-child(3) { bottom: 0; }
+    .menu-label { display: block; font-size: 9px; margin-top: 2px; letter-spacing: 1px; }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .desktop-nav a:hover, .menu-list a:hover, .footer-links a:hover { opacity: .65; }
+
+    .icon-row { display: flex; align-items: center; gap: 16px; }
+    .icon-circle {
+      width: 18px; height: 18px; border: 1.6px solid var(--text); border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; line-height: 1;
+    }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 26px 18px 0;
+    }
+    .hero-panel {
+      min-height: 420px;
+      background: linear-gradient(180deg, #fdfdfd, #f7f7f7);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 16px;
+      padding: 26px;
+    }
+    .hero-copy {
+      padding: 20px;
+      max-width: 520px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: .95;
+      letter-spacing: -1.4px;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #333;
+      max-width: 46ch;
+      margin-bottom: 22px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--text);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s ease;
+      background: transparent;
+    }
+    .btn.dark { background: var(--text); color: #fff; }
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero-media {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .hero-media img, .hero-media video {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 80px 18px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(24px, 3vw, 40px);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+    }
+
+    .grid-cookies {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+    .cookie-card {
+      border-radius: 18px;
+      padding: 14px 10px 10px;
+      transition: .25s ease;
+      text-align: left;
+    }
+    .cookie-card:hover { transform: translateY(-4px); }
+    .cookie-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+    .cookie-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex: 0 0 auto;
+    }
+    .dot.brown { background: #a67a72; }
+    .dot.pink { background: #df5d9a; }
+    .dot.blue { background: #214f9b; }
+    .cookie-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .cookie-price, .cookie-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cookie-desc { margin-bottom: 10px; }
+    .small-btn {
+      border: 1px solid var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .panel-pad { padding: 24px; }
+    .locations-visual {
+      min-height: 330px;
+      background: radial-gradient(circle at 30% 30%, #f4e7d8 0, #f5f0ea 35%, #ffffff 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .locations-visual::after {
+      content: "19";
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      font-size: 88px;
+      font-weight: 800;
+      color: rgba(17,17,17,.06);
+    }
+    .locations-card h3, .story-card h3, .contact-card h3, .faq-card h3 {
+      font-size: 28px;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+    }
+    .locations-card p, .story-card p, .contact-card p, .faq-card p {
+      color: #333;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .story-card video {
+      width: 100%;
+      border-radius: 18px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #000;
+      margin-top: 18px;
+    }
+
+    .gift-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .gift-img {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .gift-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .accordion {
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary span:last-child { color: var(--muted); font-size: 20px; line-height: 1; }
+    details .content {
+      padding: 0 20px 18px;
+      color: #333;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 90px;
+      border-top: 1px solid var(--line);
+      padding: 42px 18px 60px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-brand img { height: 22px; }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      z-index: 2000;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(360px, 88vw);
+      height: 100vh;
+      background: #fff;
+      z-index: 2100;
+      transform: translateX(-102%);
+      transition: .3s ease;
+      padding: 22px;
+      box-shadow: 12px 0 40px rgba(0,0,0,.12);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .side-menu.open { transform: translateX(0); }
+    .side-menu .close-btn {
+      align-self: flex-end;
+      border: 0;
+      background: transparent;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .menu-list {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+    }
+    .menu-list a {
+      display: inline-block;
+      font-size: 28px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    .menu-links-small {
+      margin-top: auto;
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      color: #111;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2200;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(780px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.2);
+      border: 1px solid var(--line);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1;
+    }
+    .modal-head h3 { font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    .modal-close {
+      border: 0;
+      background: transparent;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body { padding: 22px; }
+    .modal-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .modal-layout img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+    }
+    .detail-title { font-size: 26px; margin-bottom: 8px; }
+    .detail-copy { color: #333; line-height: 1.75; font-size: 14px; margin-bottom: 14px; }
+    .detail-price { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    .hidden-anchor { scroll-margin-top: 100px; }
+
+    @media (max-width: 1080px) {
+      .desktop-nav { display: none; }
+      .left-group, .right-group { min-width: auto; }
+      .hero-panel, .split, .gift-wrap, .modal-layout { grid-template-columns: 1fr; }
+      .hero-panel { min-height: auto; }
+      .grid-cookies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .locations-visual { min-height: 250px; }
+      .locations-card h3, .story-card h3, .contact-card h3, .faq-card h3 { font-size: 24px; }
+      .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner { padding: 12px 14px; }
+      .logo img { height: 22px; }
+      .grid-cookies { grid-template-columns: 1fr; }
+      .section { padding-top: 64px; }
+      .hero { padding-top: 16px; }
+      .hero-panel { padding: 18px; border-radius: 18px; }
+      .hero-copy { padding: 8px; }
+      .hero p, .locations-card p, .story-card p, .contact-card p, .faq-card p { font-size: 13px; }
+      .cookie-card { padding: 10px 0 6px; }
+      .footer-links { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="side-menu" id="sideMenu" aria-hidden="true">
+    <button class="close-btn" id="closeMenu" aria-label="Tutup menu">&times;</button>
+    <nav>
+      <ul class="menu-list">
+        <li><a href="#cookies" data-close-menu>OUR COOKIES</a></li>
+        <li><a href="#story" data-close-menu>OUR STORY</a></li>
+        <li><a href="#contact" data-close-menu>CONTACT US</a></li>
+        <li><a href="#faq" data-close-menu>FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="menu-links-small">
+      <a href="#join">Join Our Team</a>
+      <a href="#shipping">Shipping Policy</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="left-group">
+        <button class="menu-btn" id="openMenu" aria-label="Buka menu">
+          <span class="menu-icon"><span></span><span></span><span></span></span>
+          <span>
+            <small class="menu-label"></small>
+          </span>
+        </button>
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <a href="#cookies">OUR COOKIES</a>
+        </nav>
+      </div>
+
+      <a href="#top" class="logo" aria-label="Dough Lab beranda">
+        <img src="https://doughlab.com/cdn/shop/t/15/assets/logo.svg?v=121428773682665398621713323470" alt="Dough Lab" />
+      </a>
+
+      <div class="right-group">
+        <nav class="desktop-nav" aria-label="Navigasi kanan">
+          <a href="#story">OUR STORY</a>
+        </nav>
+        <div class="icon-row" aria-hidden="true">
+          <span class="icon-circle">◎</span>
+          <span class="icon-circle">⌕</span>
+          <span class="icon-circle">◔</span>
+          <span class="icon-circle">🛒</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section" aria-label="Hero">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">PREMIUM BAKES • THOUGHTFUL GIFTING • URBAN RETREAT</p>
+          <h1>DOUGH LAB</h1>
+          <p>
+            Indulge in the art of the perfect bake. Discover our curated collections, local store locations, and the passion behind every recipe. Experience Dough Lab, refined for your palate
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="https://doughlab.com/cdn/shop/files/Dough-Lab-April-38WEB.jpg?v=1656492148" alt="Dough Lab banner" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden-anchor" id="cookies">
+      <h2 class="section-title">OUR COOKIES</h2>
+      <div class="grid-cookies">
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/files/OG_1_grande.png?v=1730974794" alt="The OG" />
+          <div class="cookie-meta">
+            <span class="dot brown"></span>
+            <div>
+              <div class="cookie-name">Dough Lab - The OG</div>
+              <div class="cookie-desc">Bite-sized chewy chocolate chip cookies.</div>
+              <div class="cookie-price">Rp67.567</div>
+              <button class="small-btn open-detail"
+                data-title="Dough Lab - The OG"
+                data-price="Rp67.567"
+                data-image="https://doughlab.com/cdn/shop/files/OG_1_grande.png?v=1730974794"
+                data-copy="Bite-sized chewy chocolate chip cookies."
+                data-desc="A true masterpiece of simplicity, 'The OG' brings together the nostalgic warmth of home-baked goodness with a refined, artisanal touch. Each bite is packed with premium, molten chocolate chips folded into our signature buttery, chewy dough, finished with a subtle whisper of sea salt to perfectly balance every sweet note. It’s the familiar flavor you’ve always loved, elevated to perfection."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/products/THEDIVA_grande.jpg?v=1655714962" alt="The Diva" />
+          <div class="cookie-meta">
+            <span class="dot pink"></span>
+            <div>
+              <div class="cookie-name">Dough Lab - The Diva</div>
+              <div class="cookie-desc">Double chocolate chip cookies with salted caramel.</div>
+              <div class="cookie-price">Rp76.576</div>
+              <button class="small-btn open-detail"
+                data-title="Dough Lab - The Diva"
+                data-price="Rp76.576"
+                data-image="https://doughlab.com/cdn/shop/products/THEDIVA_grande.jpg?v=1655714962"
+                data-copy="Double chocolate chip cookies with salted caramel."
+                data-desc="For the ultimate chocolate lover, 'The Diva' is an opulent blend of rich, double-dark chocolate dough studded with premium chocolate chips and finished with a decadent ribbons of salted caramel. It’s dark, intense, and perfectly balanced with a savory hint that leaves you craving for just one more bite"
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/files/monster_grande.png?v=1731998493" alt="The Monster" />
+          <div class="cookie-meta">
+            <span class="dot blue"></span>
+            <div>
+              <div class="cookie-name">Dough Lab - The Monster</div>
+              <div class="cookie-desc">Blue monster with fudgy chocolate chip cookie filling.</div>
+              <div class="cookie-price">Rp45.045</div>
+              <button class="small-btn open-detail"
+                data-title="Dough Lab - The Monster"
+                data-price="Rp45.045"
+                data-image="https://doughlab.com/cdn/shop/files/monster_grande.png?v=1731998493"
+                data-copy="Blue monster with fudgy chocolate chip cookie filling."
+                data-desc="Don't let the striking blue hue fool you—this is pure chocolatey comfort. 'The Monster' hides a secret: a deeply fudgy, indulgent chocolate chip cookie filling that melts in your mouth. It’s our most playful creation, designed for those who want a fun visual treat without compromising on the classic, gooey cookie experience."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/products/THEBFF_grande.jpg?v=1655677266" alt="The BFF" />
+          <div class="cookie-meta">
+            <span class="dot brown"></span>
+            <div>
+              <div class="cookie-name">The BFF</div>
+              <div class="cookie-desc">A soft cookie with a classic sweet profile.</div>
+              <div class="cookie-price">Rp55.000</div>
+              <button class="small-btn open-detail"
+                data-title="The BFF"
+                data-price="Rp55.000"
+                data-image="https://doughlab.com/cdn/shop/products/THEBFF_grande.jpg?v=1655677266"
+                data-copy="A soft cookie with a classic sweet profile."
+                data-desc="Consider this your new best friend. 'The BFF' embodies everything you love about a classic chocolate chip cookie: soft, pillowy, and perfectly sweet. It’s the kind of cookie that feels like home, crafted with simple, high-quality ingredients to deliver that familiar, buttery satisfaction every single time."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/products/duchess1_grande.png?v=1658204032" alt="The Duchess" />
+          <div class="cookie-meta">
+            <span class="dot pink"></span>
+            <div>
+              <div class="cookie-name">The Duchess</div>
+              <div class="cookie-desc">Rich and elegant cookie with a smooth finish.</div>
+              <div class="cookie-price">Rp67.567</div>
+              <button class="small-btn open-detail"
+                data-title="The Duchess"
+                data-price="Rp67.567"
+                data-image="https://doughlab.com/cdn/shop/products/duchess1_grande.png?v=1658204032"
+                data-copy="Rich and elegant cookie with a smooth finish."
+                data-desc="Graceful, rich, and undeniably elegant. 'The Duchess' is crafted for a more refined palate, offering a sophisticated flavor profile with a smooth, velvety finish. With its perfect texture and luxurious taste, this cookie is the quintessential choice for gifting or celebrating life's special little moments."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/files/pistachio_2_2_grande.png?v=1774863299" alt="Pistachio Kunafa" />
+          <div class="cookie-meta">
+            <span class="dot brown"></span>
+            <div>
+              <div class="cookie-name">Pistachio Kunafa (Brown Butter)</div>
+              <div class="cookie-desc">Nutty and buttery with a kunafa-inspired touch.</div>
+              <div class="cookie-price">Rp67.567</div>
+              <button class="small-btn open-detail"
+                data-title="Pistachio Kunafa (Brown Butter)"
+                data-price="Rp67.567"
+                data-image="https://doughlab.com/cdn/shop/files/pistachio_2_2_grande.png?v=1774863299"
+                data-copy="Nutty and buttery with a kunafa-inspired touch."
+                data-desc="A daring fusion of worlds. We’ve elevated our signature brown butter dough with the exotic, aromatic essence of authentic kunafa. Each cookie is loaded with premium pistachios, creating a nutty, buttery, and incredibly unique flavor profile that redefines the modern cookie experience."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/files/smore_1_grande.png?v=1774863253" alt="Give S'mores" />
+          <div class="cookie-meta">
+            <span class="dot blue"></span>
+            <div>
+              <div class="cookie-name">Dough Lab - Give S'mores</div>
+              <div class="cookie-desc">A cozy chocolate-marshmallow inspired cookie.</div>
+              <div class="cookie-price">Rp67.567</div>
+              <button class="small-btn open-detail"
+                data-title="Dough Lab - Give S'mores"
+                data-price="Rp67.567"
+                data-image="https://doughlab.com/cdn/shop/files/smore_1_grande.png?v=1774863253"
+                data-copy="A cozy chocolate-marshmallow inspired cookie."
+                data-desc="Capture the essence of a cozy campfire in every bite. Our 'Give S'mores' cookie brings together the nostalgic warmth of toasted marshmallows and premium chocolate chunks nestled in a soft, graham-cracker infused dough. It’s warm, gooey, and quintessentially comforting—a classic treat reinvented."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cookie-card">
+          <img class="cookie-img" src="https://doughlab.com/cdn/shop/files/Crunch_grande.png?v=1730975525" alt="Crunchy Cookies" />
+          <div class="cookie-meta">
+            <span class="dot brown"></span>
+            <div>
+              <div class="cookie-name">Dough Lab - Crunchy Cookies</div>
+              <div class="cookie-desc">For a crisp and crunchy bite.</div>
+              <div class="cookie-price">Rp67.567</div>
+              <button class="small-btn open-detail"
+                data-title="Dough Lab - Crunchy Cookies"
+                data-price="Rp67.567"
+                data-image="https://doughlab.com/cdn/shop/files/Crunch_grande.png?v=1730975525"
+                data-copy="For a crisp and crunchy bite."
+                data-desc="For those who believe a cookie should have a snap, this is your perfect match. Our 'Crunchy Cookies' are baked to golden perfection, offering an incredibly satisfying, crisp bite that gives way to a delicious, buttery depth. Simple, classic, and consistently crisp—it's the crunch you’ve been looking for."
+              >MORE INFO</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section hidden-anchor" id="story">
+      <h2 class="section-title">OUR STORY</h2>
+      <div class="panel panel-pad story-card">
+        <div class="split" style="grid-template-columns: .95fr 1.05fr; gap: 24px;">
+          <div>
+            <p class="eyebrow">From home kitchen to many stores</p>
+            <h3>Our story starts with quality, craft, and a personal touch.</h3>
+            <p>
+             Dough Lab had very humble beginnings, starting out in the home kitchen of our founder Hana Makarim in December 2017. From there, the brand quickly expanded to a fully professional kitchen, creating a delicious spread of delectable hand-crafted cookies using only the highest quality and natural ingredients. In 2019, Dough Lab opened its first shop in Senopati, Kebayoran Baru.
+
+Today, Dough Lab has grown to 19 locations across Jakarta, Bogor, Bali, and Surabaya. In addition to our premium, artisanal baked cookies, we offer variants of soft serve ice cream ( with cookie! ) and also great coffee pairings on our beverage menu.
+
+A unique characteristic of Dough Lab are its “cookie personalities”. Throughout her life, Hana has been surrounded by strong, unique women who have inspired her. The cookie personalities of Dough Lab are an acknowledgement to those women in her life. The OG, the first of Hana’s cookie personalities, a bite-sized chocolate chip cookie, is your classic loveable girl next door. Another favourite, The Flower Child, a vegan cookie filled with chunks of dark chocolate, represents someone who is compassionate and hopeful. Dough Lab is guided by Hana’s unwavering commitment of using only the highest quality ingredients. Hana and her team take as much pride and care in creating the personality for each cookie as they do in creating the actual cookie itself.
+            </p>
+            <p>
+            </p>
+          </div>
+          <div>
+            <video controls playsinline preload="metadata" src="https://cdn.shopify.com/videos/c/o/v/8ef4d3f1f1184fadbcd4678a2aadf3b3.mp4"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden-anchor" id="contact">
+      <h2 class="section-title">CONTACT US</h2>
+      <div class="panel panel-pad contact-card">
+        <p class="eyebrow">Need help?</p>
+        <h3>We’re here to help you enjoy our cookies to the fullest.</h3>
+        <p>
+        </p>
+        <div class="accordion">
+          <details>
+            <summary><span>WhatsApp</span><span>+</span></summary>
+            <div class="content">+62 811 8127 708</div>
+          </details>
+          <details>
+            <summary><span>Email</span><span>+</span></summary>
+            <div class="content">hello@doughlab.com</div>
+          </details>
+          <details>
+            <summary><span>Store Visit</span><span>+</span></summary>
+            <div class="content">Use LOCATIONS menu to find the nearest store.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden-anchor" id="faq">
+      <h2 class="section-title">FAQ</h2>
+      <div class="panel panel-pad faq-card">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h3>Uncover the secrets behind our process and your favorite treats.</h3>
+        <div class="accordion">
+          <details>
+            <summary><span>How do I place an order?</span><span>+</span></summary>
+            <div class="content">Simply browse our selection of artisanal cookies, select your preferred flavor and quantity, and click "Add to Cart" to proceed to checkout. For bulk orders or special inquiries, feel free to chat with us directly via WhatsApp.</div>
+          </details>
+          <details>
+            <summary><span>Can I customize my order or request a personal note?</span><span>+</span></summary>
+            <div class="content">We love being a part of your celebrations! If you're purchasing our cookies as a gift, please include your personalized message in the notes section at checkout, and we will happily include it with your order.</div>
+          </details>
+          <details>
+            <summary><span>How should I store the cookies to keep them fresh?</span><span>+</span></summary>
+            <div class="content">Our cookies are best enjoyed fresh. To maintain their texture, store them in an airtight container at room temperature for up to 3-4 days. For longer storage, you can refrigerate them for up to 2 weeks or freeze them for up to 3 months.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="join">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top" aria-label="Dough Lab home">
+          <img src="https://doughlab.com/cdn/shop/t/15/assets/logo.svg?v=121428773682665398621713323470" alt="Dough Lab" />
+        </a>
+        <div style="font-size:14px; font-weight:700; letter-spacing:1px;">+62 811 8127 708</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#cookies">Our Cookies</a>
+        <a href="#join">Join Our Team</a>
+        <a href="#shipping">Shipping Policy</a>
+        <a href="#story">Our Story</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#gifts">Gifts &amp; Events</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-bottom">
+        <div>INSTAGRAM • FACEBOOK • TIKTOK</div>
+        <div>© 2026 DOUGH LAB. ALL RIGHTS RESERVED.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-head">
+        <h3 id="detailTitle">Cookie Detail</h3>
+        <button class="modal-close" id="closeModal" aria-label="Tutup detail">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-layout">
+          <img id="detailImage" src="" alt="Cookie detail" />
+          <div>
+            <div class="detail-title" id="detailName"></div>
+            <div class="detail-price" id="detailPrice"></div>
+            <p class="detail-copy" id="detailCopy"></p>
+            <p class="detail-copy" id="detailDesc"></p>
+            <div class="cta-row">
+              <button class="btn dark" id="detailBuyBtn">ADD TO CART</button>
+              <button class="btn" id="detailCloseBtn">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const sideMenu = document.getElementById('sideMenu');
+    const openMenu = document.getElementById('openMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function openSideMenu() {
+      sideMenu.classList.add('open');
+      overlay.classList.add('show');
+      sideMenu.setAttribute('aria-hidden', 'false');
+    }
+    function closeSideMenu() {
+      sideMenu.classList.remove('open');
+      overlay.classList.remove('show');
+      sideMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    openMenu.addEventListener('click', openSideMenu);
+    closeMenu.addEventListener('click', closeSideMenu);
+    overlay.addEventListener('click', () => {
+      closeSideMenu();
+      closeModal();
+    });
+    document.querySelectorAll('[data-close-menu]').forEach(el => {
+      el.addEventListener('click', closeSideMenu);
+    });
+
+    const modal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const detailCloseBtn = document.getElementById('detailCloseBtn');
+    const detailBuyBtn = document.getElementById('detailBuyBtn');
+
+    const detailTitle = document.getElementById('detailTitle');
+    const detailName = document.getElementById('detailName');
+    const detailPrice = document.getElementById('detailPrice');
+    const detailCopy = document.getElementById('detailCopy');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailImage = document.getElementById('detailImage');
+
+    function openModal(data) {
+      detailTitle.textContent = 'COOKIE DETAIL';
+      detailName.textContent = data.title || '';
+      detailPrice.textContent = data.price || '';
+      detailCopy.textContent = data.copy || '';
+      detailDesc.textContent = data.desc || '';
+      detailImage.src = data.image || '';
+      detailImage.alt = data.title || 'Cookie detail';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      overlay.classList.add('show');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.open-detail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModal({
+          title: btn.dataset.title,
+          price: btn.dataset.price,
+          image: btn.dataset.image,
+          copy: btn.dataset.copy,
+          desc: btn.dataset.desc
+        });
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    detailCloseBtn.addEventListener('click', closeModal);
+    detailBuyBtn.addEventListener('click', () => {
+      document.getElementById('cookies').scrollIntoView({ behavior: 'smooth' });
+      closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSideMenu();
+        closeModal();
+      }
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.cookie-card').forEach(card => {
+        card.addEventListener('click', () => {
+            alert("Are you interested in the DOUGH LAB? Order now!");
+        });
+    });
+</script>
+</body>
+</html>
